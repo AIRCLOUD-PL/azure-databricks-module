@@ -23,27 +23,27 @@ output "databricks_managed_resource_group_id" {
   value       = module.databricks.databricks_managed_resource_group_id
 }
 
-output "interactive_cluster_ids" {
-  description = "IDs of interactive clusters"
-  value       = module.databricks.interactive_cluster_ids
+output "interactive_clusters" {
+  description = "Interactive clusters"
+  value       = module.databricks.interactive_clusters
 }
 
-output "job_cluster_ids" {
-  description = "IDs of job clusters"
-  value       = module.databricks.job_cluster_ids
+output "job_clusters" {
+  description = "Job clusters"
+  value       = module.databricks.job_clusters
 }
 
-output "job_ids" {
-  description = "IDs of jobs"
-  value       = module.databricks.job_ids
+output "jobs" {
+  description = "Jobs"
+  value       = module.databricks.jobs
 }
 
-output "sql_warehouse_ids" {
-  description = "IDs of SQL warehouses"
-  value       = module.databricks.sql_warehouse_ids
+output "sql_warehouses" {
+  description = "SQL warehouses"
+  value       = module.databricks.sql_warehouses
 }
 
-output "private_endpoint_ids" {
-  description = "IDs of private endpoints"
-  value       = module.databricks.private_endpoint_ids
+output "private_endpoint_databricks_id" {
+  description = "Databricks private endpoint ID"
+  value       = module.databricks.private_endpoint_databricks_id
 }

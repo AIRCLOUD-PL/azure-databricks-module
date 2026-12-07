@@ -3,7 +3,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">= 3.80.0"
+      version = "~> 5.0"
     }
     databricks = {
       source  = "databricks/databricks"
@@ -111,6 +111,7 @@ resource "azurerm_key_vault" "example" {
   tenant_id                   = data.azurerm_client_config.current.tenant_id
   soft_delete_retention_days  = 7
   purge_protection_enabled    = false
+  rbac_authorization_enabled  = false
 
   sku_name = "standard"
 
@@ -196,7 +197,6 @@ module "databricks" {
   # Jobs
   jobs = {
     "sample-etl-job" = {
-      name = "Sample ETL Job"
       job_cluster = {
         job_cluster_key = "job-cluster"
         spark_version   = "13.3.x-scala2.12"
@@ -214,31 +214,26 @@ module "databricks" {
           }
         },
         {
-          task_key = "transform"
-          depends_on = [
-            {
-              task_key = "extract"
-            }
-          ]
+          task_key   = "transform"
+          depends_on = ["extract"]
           notebook_task = {
             notebook_path = "/Shared/ETL/transform"
           }
         },
         {
-          task_key = "load"
-          depends_on = [
-            {
-              task_key = "transform"
-            }
-          ]
+          task_key   = "load"
+          depends_on = ["transform"]
           notebook_task = {
             notebook_path = "/Shared/ETL/load"
           }
         }
       ]
-      parameters = {
-        "environment" = "prod"
-      }
+      parameters = [
+        {
+          name  = "environment"
+          value = "prod"
+        }
+      ]
       tags = {
         "team" = "data-engineering"
       }
@@ -248,7 +243,6 @@ module "databricks" {
   # SQL Warehouses
   sql_warehouses = {
     "warehouse1" = {
-      name           = "SQL Warehouse 1"
       cluster_size   = "Medium"
       auto_stop_mins = 60
       tags = {

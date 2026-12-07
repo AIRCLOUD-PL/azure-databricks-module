@@ -4,7 +4,7 @@
 
 # azure-databricks-module
 
-**Azure Databricks Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure Databricks Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-databricks-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-databricks-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -32,7 +32,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "databricks" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-databricks-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-databricks-module.git?ref=v2.0.0"
 
   # required inputs
   environment         = "..."
@@ -47,7 +47,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "databricks" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-databricks-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-databricks-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-databricks"
   location           = "westeurope"
@@ -66,7 +66,7 @@ module "databricks" {
 
 ```hcl
 module "databricks" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-databricks-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-databricks-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-databricks"
   location           = "westeurope"
@@ -238,17 +238,17 @@ Tests cover:
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 | <a name="requirement_databricks"></a> [databricks](#requirement\_databricks) | ~> 1.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
-| <a name="provider_databricks.workspace"></a> [databricks.workspace](#provider\_databricks.workspace) | 1.145.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
+| <a name="provider_databricks.workspace"></a> [databricks.workspace](#provider\_databricks.workspace) | ~> 1.0 |
 
 ## Modules
 
@@ -257,7 +257,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_databricks_workspace.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/databricks_workspace) | resource |
 | [azurerm_private_endpoint.databricks](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_resource_group_policy_assignment.databricks_diagnostic_settings](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group_policy_assignment) | resource |
@@ -277,7 +277,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_cluster_permissions"></a> [cluster\_permissions](#input\_cluster\_permissions) | Cluster permissions configuration | <pre>map(object({<br/>    access_control = list(object({<br/>      user_name              = optional(string)<br/>      group_name             = optional(string)<br/>      service_principal_name = optional(string)<br/>      permission_level       = string<br/>    }))<br/>  }))</pre> | `{}` | no |
 | <a name="input_cluster_policies"></a> [cluster\_policies](#input\_cluster\_policies) | Cluster policies configuration | <pre>map(object({<br/>    definition = map(any)<br/>  }))</pre> | `{}` | no |
 | <a name="input_customer_managed_key"></a> [customer\_managed\_key](#input\_customer\_managed\_key) | Customer managed key configuration | <pre>object({<br/>    key_vault_key_id = string<br/>  })</pre> | `null` | no |
@@ -311,7 +311,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_cluster_permissions"></a> [cluster\_permissions](#output\_cluster\_permissions) | Cluster permissions |
 | <a name="output_databricks_managed_resource_group_id"></a> [databricks\_managed\_resource\_group\_id](#output\_databricks\_managed\_resource\_group\_id) | Managed resource group ID |
 | <a name="output_databricks_managed_resource_group_name"></a> [databricks\_managed\_resource\_group\_name](#output\_databricks\_managed\_resource\_group\_name) | Managed resource group name |
